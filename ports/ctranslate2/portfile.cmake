@@ -3,7 +3,7 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO OpenNMT/CTranslate2
     REF v${VERSION}
-    SHA512 2e70e7232f42860fc4a871c81fd02764cc26d61dfa70de88128041dadd4363fd01a86bf6d42f64255afcc690c02b15b9b1d759a6d36fe9c4cbd8ee209f6c0159
+    SHA512 a718b900ec64c0a54345ace7c2b670a4ede0781ea31ea65dcd2a59a9a28a3acb6116b0a32077e574cb7384ecf45d2da6c69368e4cc2aaff02289f143b505918c
     HEAD_REF master
     PATCHES
         fix-dependencies.patch
@@ -54,12 +54,8 @@ if (WITH_MKL)
 endif()
 
 if (WITH_CUDA)
-    vcpkg_find_cuda(OUT_CUDA_TOOLKIT_ROOT CUDA_TOOLKIT_ROOT OUT_CUDA_VERSION CUDA_VERSION)
-    list(APPEND FEATURE_OPTIONS
-        "-DCMAKE_CUDA_COMPILER=${NVCC}"
-        "-DCUDA_TOOLKIT_ROOT_DIR=${CUDA_TOOLKIT_ROOT}"
-    )
-
+    vcpkg_find_cuda(OUT_CUDA_TOOLKIT_ROOT CUDA_TOOLKIT_ROOT)
+    list(APPEND FEATURE_OPTIONS "-DCMAKE_CUDA_COMPILER=${NVCC}")
     set(ENV{CUDAFLAGS} "-forward-slash-prefix-opts")  #-Wno-deprecated-gpu-targets")
 endif()
 

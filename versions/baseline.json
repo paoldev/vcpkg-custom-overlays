@@ -13,7 +13,7 @@
       "port-version": 6
     },
     "ctranslate2": {
-      "baseline": "4.9.0",
+      "baseline": "4.9.2",
       "port-version": 0
     },
     "cuda": {
