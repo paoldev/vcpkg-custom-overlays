@@ -21,7 +21,7 @@
       "port-version": 13
     },
     "cuda-ci": {
-      "baseline": "12.9.2-9.28.1",
+      "baseline": "12.9.2-9.29.0",
       "port-version": 0
     },
     "icu": {

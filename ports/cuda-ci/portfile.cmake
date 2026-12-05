@@ -35,7 +35,7 @@ set(PY_CUDA_INSTALLER_HASH a689c71ffbe6b2c798eff60275c34bd47c5905ee461ec42e57cb5
 set(CUDA_MANIFEST_HASH 93797ace7fbe4ee2d6ee0025f2393a2bd02605e53af19c20b11fc5dc7c319bf5927c84d8550b67d943b27f1874d55e0b95b9395cfe77305eeae5bc2ab2cbe99c)
 
 # https://developer.download.nvidia.com/compute/cudnn/redist/redistrib_${CUDNN_VERSION}.json
-set(CUDNN_MANIFEST_HASH 88ab1e721d1ea55a4f4f45c924ed521a48c9c9a1c97b2c378c9dacd94a06e57e30c60f407445a06145cae4f2124aa8a64731c3757caca70e283588115ed6b3bc)
+set(CUDNN_MANIFEST_HASH dd241b55322962e4f1db3b05fbcdaee1e8553a0440480d9f252ee77490c872fe2f68e10c05c318e213a1e3a3fafe5faa5b5bfada8b2f25ae8882779f7dbfcd2b)
 
 # Components' hashes are automatically validated by the py installer through the downloaded manifests.
 set(CUDA_COMPONENTS --component "cuda_cccl,cuda_compat,cuda_crt,ctadvisor,cuda_cudart,cuda_culibos,cuobjdump,cuda_cupti,cuda_cuxxfilt,cuda_nvcc,cuda_nvdisasm,cuda_nvml_dev,cuda_nvprune,cuda_nvrtc,cuda_nvtx,cuda_opencl,cuda_profiler_api,cuda_sandbox_dev,cuda_sanitizer_api,cuda_tileiras,libcublas,libcudla,libcufft,libcufile,libcuobjclient,libcurand,libcusolver,libcusparse,libnpp,libnvfatbin,libnvjitlink,libnvjpeg,libnvptxcompiler,libnvvm,nvidia_fs,visual_studio_integration")
@@ -176,8 +176,9 @@ if((NOT NVCC) OR REINSTALL)
     #set(CUDNN_URL_OR_LABEL --label ${CUDNN_VERSION})
 
     # cuda - begin
+    # "-u": unbuffered output, to view "print" output as soon as it's generated.
     vcpkg_execute_in_download_mode(
-        COMMAND "${PYTHON3}" "${SOURCE_PATH}/parse_redist.py" --product cuda ${CUDA_URL_OR_LABEL} --os ${CUDA_OS} --arch ${CUDA_ARCH} --output ${CUDA_INSTALL_ROOT} ${CUDA_COMPONENTS}
+        COMMAND "${PYTHON3}" -u "${SOURCE_PATH}/parse_redist.py" --product cuda ${CUDA_URL_OR_LABEL} --os ${CUDA_OS} --arch ${CUDA_ARCH} --output ${CUDA_INSTALL_ROOT} ${CUDA_COMPONENTS}
         WORKING_DIRECTORY "${CUDA_DOWNLOAD_CACHE_DIR}"
         RESULT_VARIABLE error_code
     )
