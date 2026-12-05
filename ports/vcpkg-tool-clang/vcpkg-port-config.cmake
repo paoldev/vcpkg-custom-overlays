@@ -5,7 +5,7 @@ set(version @VERSION@)
 set(progname clang)
 set(archive LLVM-${version}-win64.msi)
 set(url "https://github.com/llvm/llvm-project/releases/download/llvmorg-${version}/${archive}")
-set(hash e26f3014a97cb68571a96fa5f327bc9b1b85d9901eb4ebd13393bfc5777610763a5d5258d0fa62730b754750a00aac0f0bbe578ee55836bcd83049929fbaab76)
+set(hash 97518f6191dd4a8e47275aa2807ee96d234fbe95c64abbb29ab7008c59dd5d0214136962030370eb3f4adecedb5c9a41666a8aedecc27895aec2326c653f9791)
 set(output_path "${DOWNLOADS}/tools/clang/clang-${version}")
 
 find_program(CLANG clang PATHS "${output_path}/bin")
