@@ -3,7 +3,7 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO OpenNMT/CTranslate2
     REF v${VERSION}
-    SHA512 a718b900ec64c0a54345ace7c2b670a4ede0781ea31ea65dcd2a59a9a28a3acb6116b0a32077e574cb7384ecf45d2da6c69368e4cc2aaff02289f143b505918c
+    SHA512 11246484b8e6a1d12c6816e5e4d83a5f6c9d32818d370bb079a2c0e1b380270c34e0dee912e8ff3f8b38c5d3da2fdb8a1a9f8708cdabe9da198fa73c5c12565f
     HEAD_REF master
     PATCHES
         fix-dependencies.patch
