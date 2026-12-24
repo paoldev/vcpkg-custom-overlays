@@ -7,7 +7,6 @@ vcpkg_find_acquire_program(FLEX)
 vcpkg_find_acquire_program(RUBY)
 vcpkg_find_acquire_program(BISON)
 vcpkg_find_acquire_program(GPERF)
-vcpkg_find_acquire_program(PYTHON2)
 vcpkg_find_acquire_program(PYTHON3)
 
 #custom tools ports
